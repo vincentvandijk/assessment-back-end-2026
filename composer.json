@@ -4,11 +4,16 @@
     "type": "project",
     "license": "proprietary",
     "config": {
-        "sort-packages": true
+        "sort-packages": true,
+        "allow-plugins": {
+            "symfony/runtime": true
+        }
     },
     "require": {
         "php": "^8.6",
+        "symfony/console": "^8.2",
         "symfony/framework-bundle": "^8.2",
+        "symfony/runtime": "^8.2",
         "symfony/yaml": "^8.2"
     },
     "autoload": {
