@@ -1,6 +1,6 @@
 {
-    "name": "vincentvandijk/code-opdrachten-back-end-2026",
-    "description": "Implementation of the assessment.",
+    "name": "vincentvandijk/assessment-back-end-2026",
+    "description": "Implementation of the assessment back-end 2026.",
     "type": "project",
     "license": "proprietary",
     "config": {
