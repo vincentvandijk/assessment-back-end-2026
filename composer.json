@@ -1,0 +1,19 @@
+{
+    "name": "vincentvandijk/code-opdrachten-back-end-2026",
+    "description": "Implementation of the assessment.",
+    "type": "project",
+    "license": "proprietary",
+    "config": {
+        "sort-packages": true
+    },
+    "require": {
+        "php": "^8.6",
+        "symfony/framework-bundle": "^8.2",
+        "symfony/yaml": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}
