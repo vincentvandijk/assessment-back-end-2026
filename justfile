@@ -21,3 +21,6 @@ docker +ARGUMENTS:
 
 composer *ARGUMENTS:
     just docker-run php-fpm /usr/bin/composer {{ ARGUMENTS }}
+
+php *ARGUMENTS:
+    just docker-run php-fpm /usr/local/bin/php {{ ARGUMENTS }}
