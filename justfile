@@ -20,4 +20,4 @@ docker +ARGUMENTS:
     docker compose {{ ARGUMENTS }}
 
 composer *ARGUMENTS:
-    just docker-run php-cli /usr/bin/composer {{ ARGUMENTS }}
+    just docker-run php-fpm /usr/bin/composer {{ ARGUMENTS }}
