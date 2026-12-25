@@ -24,17 +24,28 @@ final class PartitionListCommand
 {
     public function __invoke(
         SymfonyStyle $io,
-        #[Argument(description: 'A comma-separated list of integers, e.g. 1,2,3.')]
+        #[Argument(description: 'A list of integers, e.g. 1,2,3.')]
         ?string $numbers = null,
         #[Argument(description: 'The maximum number of integers per partition. Must be at least 1.')]
         ?string $partitionSize = null,
+        #[Argument(description: 'The separator between integers. Defaults to a comma if omitted or empty.')]
+        ?string $separator = null,
     ): int {
+        if ($numbers === null && $separator === null) {
+            $separator = $io->ask('Which separator would you like to use?', ',');
+        }
+
+        $separator = $this->resolveSeparator($separator);
+
         try {
             $integers = $numbers !== null
-                ? $this->parseNumbers($numbers)
+                ? $this->parseNumbers($numbers, $separator)
                 : $io->ask(
-                    'Which list should be partitioned? Enter comma-separated integers (e.g. 1,2,3,4,5)',
-                    validator: $this->parseNumbers(...),
+                    sprintf(
+                        'Which list should be partitioned? Enter integers like %s',
+                        implode($separator, [1, 2, 3]),
+                    ),
+                    validator: fn (?string $answer): array => $this->parseNumbers($answer, $separator),
                 );
 
             $partitionSize = $partitionSize !== null
@@ -57,6 +68,7 @@ final class PartitionListCommand
 
         $io->writeln(sprintf('List: [%s]', implode(', ', $integers)));
         $io->writeln(sprintf('Partition size: %d', $partitionSize));
+        $io->writeln(sprintf('Separator: %s', $separator));
         $io->newLine();
 
         foreach (array_chunk($integers, $partitionSize) as $index => $partition) {
@@ -66,15 +78,20 @@ final class PartitionListCommand
         return Command::SUCCESS;
     }
 
+    private function resolveSeparator(?string $separator): string
+    {
+        return $separator === null || $separator === '' ? ',' : $separator;
+    }
+
     /** @return list<int> */
-    private function parseNumbers(?string $numbers): array
+    private function parseNumbers(?string $numbers, string $separator): array
     {
         $integers = [];
-        foreach (explode(',', $numbers ?? '') as $number) {
+        foreach (explode($separator, $numbers ?? '') as $number) {
             $integer = filter_var($number, FILTER_VALIDATE_INT);
 
             if (false === $integer) {
-                throw new InvalidArgumentException('The numbers argument must be a comma-separated list of integers.');
+                throw new InvalidArgumentException(sprintf('Enter integers separated by "%s".', $separator));
             }
 
             $integers[] = $integer;

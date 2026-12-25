@@ -26,7 +26,8 @@ final class PartitionListCommandTest extends TestCase
         self::assertSame(Command::SUCCESS, $result->statusCode);
         self::assertSame(
             "List: [3, 0, -2, 3, 5]\n"
-            . "Partition size: 2\n\n"
+            . "Partition size: 2\n"
+            . "Separator: ,\n\n"
             . "Partition 1: [3, 0]\n"
             . "Partition 2: [-2, 3]\n"
             . "Partition 3: [5]\n",
@@ -34,9 +35,54 @@ final class PartitionListCommandTest extends TestCase
         );
     }
 
-    public function testPromptsForBothArgumentsAndRetriesInvalidAnswers(): void
+    #[DataProvider('customSeparators')]
+    public function testSplitsNumbersUsingTheSpecifiedSeparator(string $numbers, string $separator): void
     {
-        $result = $this->tester->run(interactiveInputs: ['1,,3', '1,2,3', '0', '2']);
+        $result = $this->tester->run(['numbers' => $numbers, 'partition-size' => '2', 'separator' => $separator]);
+
+        self::assertSame(Command::SUCCESS, $result->statusCode);
+        self::assertStringContainsString("Separator: $separator\n", $result->getDisplay());
+        self::assertStringEndsWith("Partition 1: [1, 2]\nPartition 2: [3]\n", $result->getDisplay());
+    }
+
+    public static function customSeparators(): iterable
+    {
+        yield 'pipe' => ['1|2|3', '|'];
+        yield 'semicolon' => ['1;2;3', ';'];
+        yield 'double colon' => ['1::2::3', '::'];
+    }
+
+    public function testRejectsListWithMismatchedSeparator(): void
+    {
+        $result = $this->tester->run(['numbers' => '1,2,3', 'partition-size' => '2', 'separator' => '|']);
+
+        self::assertSame(Command::INVALID, $result->statusCode);
+        self::assertStringContainsString('Enter integers separated by "|".', $result->getDisplay());
+        self::assertStringNotContainsString('List:', $result->getDisplay());
+    }
+
+    public function testEmptySeparatorDefaultsToComma(): void
+    {
+        $result = $this->tester->run(['numbers' => '1,2', 'partition-size' => '2', 'separator' => '']);
+
+        self::assertSame(Command::SUCCESS, $result->statusCode);
+        self::assertStringContainsString('Separator: ,', $result->getDisplay());
+        self::assertStringEndsWith("Partition 1: [1, 2]\n", $result->getDisplay());
+    }
+
+    public function testAsksForSeparatorFirstAndUsesItInTheListExample(): void
+    {
+        $result = $this->tester->run(interactiveInputs: ['|', '4|5|6', '2']);
+
+        self::assertSame(Command::SUCCESS, $result->statusCode);
+        self::assertStringContainsString('Which separator', $result->getDisplay());
+        self::assertStringContainsString('Enter integers like 1|2|3', $result->getDisplay());
+        self::assertStringEndsWith("Partition 1: [4, 5]\nPartition 2: [6]\n", $result->getDisplay());
+    }
+
+    public function testUsesDefaultSeparatorAndRetriesInvalidAnswers(): void
+    {
+        $result = $this->tester->run(interactiveInputs: ['', '1,,3', '1,2,3', '0', '2']);
 
         self::assertSame(Command::SUCCESS, $result->statusCode);
         self::assertSame(2, substr_count($result->getDisplay(), 'Which list'));
@@ -49,6 +95,7 @@ final class PartitionListCommandTest extends TestCase
         $result = $this->tester->run(['numbers' => '4,5'], interactiveInputs: ['2']);
 
         self::assertSame(Command::SUCCESS, $result->statusCode);
+        self::assertStringNotContainsString('Which separator', $result->getDisplay());
         self::assertStringNotContainsString('Which list', $result->getDisplay());
         self::assertStringContainsString('How many integers per partition', $result->getDisplay());
         self::assertStringEndsWith("Partition 1: [4, 5]\n", $result->getDisplay());
