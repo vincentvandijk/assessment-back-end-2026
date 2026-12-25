@@ -55,7 +55,9 @@ final class FizzBuzzCommand
             return Command::INVALID;
         }
 
-        $io->writeln(sprintf('Iterating from step %d till %d.', $from, $to));
+        $io->writeln(sprintf('From: %d', $from));
+        $io->writeln(sprintf('To: %d', $to));
+        $io->newLine();
 
         for ($i = $from ; $i <= $to ; $i++) {
             $io->writeln(sprintf('Step %d: %s', $i, $this->fizzBuzz($i)));
