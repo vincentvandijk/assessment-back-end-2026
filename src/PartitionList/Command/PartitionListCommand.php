@@ -109,7 +109,9 @@ final class PartitionListCommand
         ]);
 
         if (false === $partitionSize) {
-            throw new InvalidArgumentException('The partition-size argument must be an integer greater than or equal to 1.');
+            throw new InvalidArgumentException(
+                'The partition-size argument must be an integer greater than or equal to 1.',
+            );
         }
 
         return $partitionSize;
