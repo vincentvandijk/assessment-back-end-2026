@@ -50,6 +50,7 @@ final class PartitionListCommandTest extends TestCase
         yield 'pipe' => ['1|2|3', '|'];
         yield 'semicolon' => ['1;2;3', ';'];
         yield 'double colon' => ['1::2::3', '::'];
+        yield 'surrounding whitespace' => [' 1, 2 , 3 ', ','];
     }
 
     public function testRejectsListWithMismatchedSeparator(): void
