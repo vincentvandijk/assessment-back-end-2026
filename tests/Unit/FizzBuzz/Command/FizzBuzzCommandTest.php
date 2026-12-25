@@ -25,7 +25,8 @@ final class FizzBuzzCommandTest extends TestCase
 
         self::assertSame(Command::SUCCESS, $result->statusCode);
         self::assertSame(
-            "Iterating from step 9 till 15.\n"
+            "From: 9\n"
+            . "To: 15\n\n"
             . "Step 9: Fizz\n"
             . "Step 10: Buzz\n"
             . "Step 11: \n"
@@ -44,7 +45,7 @@ final class FizzBuzzCommandTest extends TestCase
         self::assertSame(Command::SUCCESS, $result->statusCode);
         self::assertStringContainsString('What is the first step', $result->getDisplay());
         self::assertStringContainsString('What is the last step', $result->getDisplay());
-        self::assertStringContainsString('Iterating from step 1 till 25.', $result->getDisplay());
+        self::assertStringContainsString("From: 1\nTo: 25\n\n", $result->getDisplay());
         self::assertStringEndsWith("Step 25: Buzz\n", $result->getDisplay());
     }
 
@@ -54,7 +55,7 @@ final class FizzBuzzCommandTest extends TestCase
 
         self::assertSame(Command::SUCCESS, $result->statusCode);
         self::assertStringContainsString('Enter a whole number greater than 30.', $result->getDisplay());
-        self::assertStringContainsString('Iterating from step 30 till 31.', $result->getDisplay());
+        self::assertStringContainsString("From: 30\nTo: 31\n\n", $result->getDisplay());
     }
 
     public function testRetriesInvalidAnswerForMissingLastStep(): void
@@ -64,7 +65,7 @@ final class FizzBuzzCommandTest extends TestCase
         self::assertSame(Command::SUCCESS, $result->statusCode);
         self::assertStringNotContainsString('What is the first step', $result->getDisplay());
         self::assertStringContainsString('Please enter a positive whole number.', $result->getDisplay());
-        self::assertStringContainsString('Iterating from step 4 till 5.', $result->getDisplay());
+        self::assertStringContainsString("From: 4\nTo: 5\n\n", $result->getDisplay());
     }
 
     #[DataProvider('invalidRanges')]
