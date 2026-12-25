@@ -7,7 +7,6 @@ namespace App\Tests\Unit\FizzBuzz\Command;
 use App\FizzBuzz\Command\FizzBuzzCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -49,6 +48,15 @@ final class FizzBuzzCommandTest extends TestCase
         self::assertStringEndsWith("Step 25: Buzz\n", $result->getDisplay());
     }
 
+    public function testLastStepPromptSuggestsAValidDefaultWhenStartingAbove25(): void
+    {
+        $result = $this->tester->run(['from' => '30'], interactiveInputs: ['']);
+
+        self::assertSame(Command::SUCCESS, $result->statusCode);
+        self::assertStringContainsString('Enter a whole number greater than 30.', $result->getDisplay());
+        self::assertStringContainsString('Iterating from step 30 till 31.', $result->getDisplay());
+    }
+
     public function testRetriesInvalidAnswerForMissingLastStep(): void
     {
         $result = $this->tester->run(['from' => '4'], interactiveInputs: ['0', '5']);
@@ -64,7 +72,7 @@ final class FizzBuzzCommandTest extends TestCase
     {
         $result = $this->tester->run(['from' => $from, 'to' => $to]);
 
-        self::assertSame(Command::FAILURE, $result->statusCode);
+        self::assertSame(Command::INVALID, $result->statusCode);
         self::assertStringContainsString(
             "The last step ($to) must be greater than the first step ($from).",
             $result->getDisplay(),
@@ -81,10 +89,11 @@ final class FizzBuzzCommandTest extends TestCase
     #[DataProvider('invalidArguments')]
     public function testRejectsInvalidArgument(string $from, string $to): void
     {
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessageIsOrContains('Please enter a positive whole number.');
+        $result = $this->tester->run(['from' => $from, 'to' => $to]);
 
-        $this->tester->run(['from' => $from, 'to' => $to]);
+        self::assertSame(Command::INVALID, $result->statusCode);
+        self::assertStringContainsString('Please enter a positive whole number.', $result->getDisplay());
+        self::assertStringNotContainsString('Step ', $result->getDisplay());
     }
 
     public static function invalidArguments(): iterable
