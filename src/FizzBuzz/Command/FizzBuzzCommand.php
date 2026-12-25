@@ -14,7 +14,9 @@ use function filter_var;
 use function max;
 use function sprintf;
 
-#[AsCommand('app:fizz-buzz:print', 'Prints FizzBuzz for a range of steps, including the first and last.')]
+#[AsCommand(
+    name: 'app:fizz-buzz:print',
+    description: 'Prints FizzBuzz for a range of steps, including the first and last.')]
 final class FizzBuzzCommand
 {
     /**
