@@ -11,9 +11,10 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 use function filter_var;
+use function max;
 use function sprintf;
 
-#[AsCommand(name: 'app:fizz-buzz:print', description: 'Prints FizzBuzz steps for an inclusive range.')]
+#[AsCommand('app:fizz-buzz:print', 'Prints FizzBuzz for a range of steps, including the first and last.')]
 final class FizzBuzzCommand
 {
     /**
@@ -23,15 +24,15 @@ final class FizzBuzzCommand
      */
     public function __invoke(
         SymfonyStyle $io,
-        #[Argument(description: 'The first step in the range.')]
+        #[Argument(description: 'The first step must be a whole number greater than zero.')]
         ?string $from = null,
-        #[Argument(description: 'The last step in the range.')]
+        #[Argument(description: 'The last step must be a whole number greater than the first step.')]
         ?string $to = null,
     ): int {
         $from = $from !== null
             ? $this->validatePositiveInt($from)
             : $io->ask(
-                'What is the first step (positive number)?',
+                'What is the first step? Enter a whole number greater than zero.',
                 '1',
                 $this->validatePositiveInt(...),
             );
@@ -39,8 +40,8 @@ final class FizzBuzzCommand
         $to = $to !== null
             ? $this->validatePositiveInt($to)
             : $io->ask(
-                'What is the last step (positive number)?',
-                '25',
+                sprintf('What is the last step? Enter a whole number greater than %d.', $from),
+                (string) max(25, $from + 1),
                 $this->validatePositiveInt(...),
             );
 
