@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\FizzBuzz\Command;
 
-use RuntimeException;
+use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -19,8 +19,6 @@ final class FizzBuzzCommand
 {
     /**
      * Prints FizzBuzz steps for an inclusive range, prompting for missing bounds.
-     *
-     * @throws RuntimeException If a supplied argument is not a positive integer.
      */
     public function __invoke(
         SymfonyStyle $io,
@@ -29,26 +27,32 @@ final class FizzBuzzCommand
         #[Argument(description: 'The last step must be a whole number greater than the first step.')]
         ?string $to = null,
     ): int {
-        $from = $from !== null
-            ? $this->validatePositiveInt($from)
-            : $io->ask(
-                'What is the first step? Enter a whole number greater than zero.',
-                '1',
-                $this->validatePositiveInt(...),
-            );
+        try {
+            $from = $from !== null
+                ? $this->validatePositiveInt($from)
+                : $io->ask(
+                    'What is the first step? Enter a whole number greater than zero.',
+                    '1',
+                    $this->validatePositiveInt(...),
+                );
 
-        $to = $to !== null
-            ? $this->validatePositiveInt($to)
-            : $io->ask(
-                sprintf('What is the last step? Enter a whole number greater than %d.', $from),
-                (string) max(25, $from + 1),
-                $this->validatePositiveInt(...),
-            );
+            $to = $to !== null
+                ? $this->validatePositiveInt($to)
+                : $io->ask(
+                    sprintf('What is the last step? Enter a whole number greater than %d.', $from),
+                    (string) max(25, $from + 1),
+                    $this->validatePositiveInt(...),
+                );
+        } catch (InvalidArgumentException $exception) {
+            $io->error($exception->getMessage());
+
+            return Command::INVALID;
+        }
 
         if ($from >= $to) {
             $io->error(sprintf('The last step (%d) must be greater than the first step (%d).', $to, $from));
 
-            return Command::FAILURE;
+            return Command::INVALID;
         }
 
         $io->writeln(sprintf('Iterating from step %d till %d.', $from, $to));
@@ -63,7 +67,7 @@ final class FizzBuzzCommand
     /**
      * Converts a command argument or prompt response to a positive integer.
      *
-     * @throws RuntimeException If the input is missing or is not a positive integer.
+     * @throws InvalidArgumentException If the input is missing or is not a positive integer.
      */
     private function validatePositiveInt(?string $value): int
     {
@@ -74,7 +78,7 @@ final class FizzBuzzCommand
         ]);
 
         if (false === $number) {
-            throw new RuntimeException('Please enter a positive whole number.');
+            throw new InvalidArgumentException('Please enter a positive whole number.');
         }
 
         return $number;
