@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\FizzBuzz\Presentation\Console;
+namespace App\FizzBuzz\Command;
 
 use RuntimeException;
 use Symfony\Component\Console\Attribute\Argument;
