@@ -1,26 +1,40 @@
 set minimum-version := "1.55.0"
 set default-list := true
+set positional-arguments
 
-docker-build:
-    just docker build --pull --no-cache
-    just docker up --detach
+# Build images, start the containers and install Composer dependencies
+init: docker-build docker-up
     just composer install --no-interaction --prefer-dist --optimize-autoloader
 
-docker-up:
-    just docker up --detach
+# Build Docker images (pass --no-cache for a clean build)
+docker-build *ARGUMENTS:
+    docker compose build --pull "$@"
 
-[confirm("Are you sure you want to stop and remove everything created by `docker-up`? [y/N]")]
+# Start the containers in the background
+docker-up *ARGUMENTS:
+    docker compose up --detach "$@"
+
+# Stop and remove the containers and project network
+[confirm("Stop and remove the containers and project network?")]
 docker-down *ARGUMENTS:
-    just docker down {{ ARGUMENTS }}
+    docker compose down "$@"
 
+# Run a one-off command in a Docker Compose service
 docker-run CONTAINER *ARGUMENTS:
-    just docker run --rm {{ CONTAINER }} {{ ARGUMENTS }}
+    docker compose run --rm "$@"
 
+# Run a Docker Compose command
 docker +ARGUMENTS:
-    docker compose {{ ARGUMENTS }}
+    docker compose "$@"
 
+# Run Composer in the PHP container
 composer *ARGUMENTS:
-    just docker-run php-fpm /usr/bin/composer {{ ARGUMENTS }}
+    docker compose run --rm php-fpm /usr/bin/composer "$@"
 
+# Run a Symfony console command in the PHP container
+console *ARGUMENTS:
+    docker compose run --rm php-fpm /usr/local/bin/php bin/console "$@"
+
+# Run PHP in the PHP container
 php *ARGUMENTS:
-    just docker-run php-fpm /usr/local/bin/php {{ ARGUMENTS }}
+    docker compose run --rm php-fpm /usr/local/bin/php "$@"
