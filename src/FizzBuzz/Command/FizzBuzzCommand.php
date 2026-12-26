@@ -16,7 +16,8 @@ use function sprintf;
 
 #[AsCommand(
     name: 'app:fizz-buzz:print',
-    description: 'Prints FizzBuzz for a range of steps, including the first and last.')]
+    description: 'Prints FizzBuzz for a range of steps, including the first and last.'
+)]
 final class FizzBuzzCommand
 {
     /**
