@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\PartitionList\Command;
+namespace App\Tests\Unit\PartitionList\Presentation\Console\Command;
 
-use App\PartitionList\Command\PartitionListCommand;
+use App\PartitionList\Presentation\Console\Command\PartitionListCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;

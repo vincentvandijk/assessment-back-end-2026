@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\FizzBuzz\Command;
+namespace App\FizzBuzz\Presentation\Console\Command;
 
 use App\Shared\Presentation\Console\AbstractCommand;
 use InvalidArgumentException;

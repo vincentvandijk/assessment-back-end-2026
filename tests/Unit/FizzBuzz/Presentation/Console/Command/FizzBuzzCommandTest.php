@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\FizzBuzz\Command;
+namespace App\Tests\Unit\FizzBuzz\Presentation\Console\Command;
 
-use App\FizzBuzz\Command\FizzBuzzCommand;
+use App\FizzBuzz\Presentation\Console\Command\FizzBuzzCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
