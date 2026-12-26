@@ -11,6 +11,11 @@ init: docker-build docker-up
 migrate:
     just console doctrine:migrations:migrate --no-interaction
 
+# Reset the development database to the eight ride booking scenarios
+[confirm("Replace all application data in the development database with fixtures? [y/N]")]
+fixtures:
+    just console doctrine:fixtures:load --env=dev --purger=assessment --no-interaction
+
 # Build Docker images (pass --no-cache for a clean build)
 docker-build *ARGUMENTS:
     docker compose build --pull "$@"

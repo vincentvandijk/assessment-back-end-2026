@@ -5,3 +5,16 @@ services:
 
     App\:
         resource: '../src/'
+
+when@dev: &fixtures
+    services:
+        App\Fixtures\:
+            resource: '../fixtures/*Fixtures.php'
+            autoconfigure: true
+            autowire: true
+
+        App\Fixtures\AssessmentPurgerFactory:
+            tags:
+                - { name: doctrine.fixtures.purger_factory, alias: assessment }
+
+when@test: *fixtures
