@@ -11,10 +11,15 @@ init: docker-build docker-up
 migrate:
     just console doctrine:migrations:migrate --no-interaction
 
-# Reset the development database to the eight ride booking scenarios
+# Initialize missing budgets for active decisions for the current year
+initialize-budgets:
+    just console app:decision:initialize-annual-budgets
+
+# Load the eight ride booking scenarios and initialize their annual budgets
 [confirm("Replace all application data in the development database with fixtures? [y/N]")]
 fixtures:
     just console doctrine:fixtures:load --env=dev --purger=assessment --no-interaction
+    just initialize-budgets
 
 # Build Docker images (pass --no-cache for a clean build)
 docker-build *ARGUMENTS:
