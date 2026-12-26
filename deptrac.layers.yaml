@@ -26,10 +26,16 @@ deptrac:
         - name: SymfonyFramework
           collectors:
               - { type: classLike, value: '^Symfony\\(?!Component\\Uid\\)' }
+        - name: DoctrineMapping
+          collectors:
+              - { type: classLike, value: '^Doctrine\\ORM\\Mapping\\' }
+        - name: Doctrine
+          collectors:
+              - { type: classLike, value: '^Doctrine\\(?!ORM\\Mapping\\)' }
 
     ruleset:
-        Domain: [SymfonyStandalone]
+        Domain: [SymfonyStandalone, DoctrineMapping]
         Application: [Domain]
-        Infrastructure: [Application, Domain, SymfonyStandalone, SymfonyFramework]
+        Infrastructure: [Application, Domain, SymfonyStandalone, SymfonyFramework, DoctrineMapping, Doctrine]
         Presentation: [Application, Domain, SymfonyStandalone, SymfonyFramework]
         Kernel: [SymfonyStandalone, SymfonyFramework]

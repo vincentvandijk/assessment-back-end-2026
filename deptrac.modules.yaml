@@ -4,6 +4,9 @@ deptrac:
         - ./src
 
     layers:
+        - name: Decision
+          collectors:
+              - { type: directory, value: 'src/Decision/.*' }
         - name: Resident
           collectors:
               - { type: directory, value: 'src/Resident/.*' }
@@ -16,8 +19,12 @@ deptrac:
         - name: Symfony
           collectors:
               - { type: classLike, value: '^Symfony\\' }
+        - name: Doctrine
+          collectors:
+              - { type: classLike, value: '^Doctrine\\' }
 
     ruleset:
-        Resident: [Shared, Symfony]
-        Shared: [Symfony]
+        Decision: [Resident, Shared, Symfony, Doctrine]
+        Resident: [Shared, Symfony, Doctrine]
+        Shared: [Symfony, Doctrine]
         Kernel: [Symfony]
