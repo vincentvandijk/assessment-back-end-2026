@@ -72,15 +72,6 @@ final class Decision
         $this->committedBudget += $amount;
     }
 
-    public function releaseBudget(int $amount): void
-    {
-        if ($amount <= 0 || $amount > $this->committedBudget) {
-            throw new InvalidArgumentException('The release must be positive and cannot exceed the committed budget.');
-        }
-
-        $this->committedBudget -= $amount;
-    }
-
     public function createdAt(): DateTimeImmutable
     {
         return $this->createdAt;
