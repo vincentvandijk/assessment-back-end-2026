@@ -22,10 +22,14 @@ final readonly class DoctrineListResidentsHandler implements ListResidentsHandle
     {
         $builder = $this->connection
             ->createQueryBuilder()
-            ->select('r.id', 'c.municipality_id', 'r.address')
+            ->select('r.id', 'c.municipality_id', 'a.street', 'a.house_number', 'a.house_number_addition', 'a.postal_code')
             ->from('resident', 'r')
-            ->innerJoin('r', 'city', 'c', 'c.id = r.city_id')
-            ->orderBy('r.address')
+            ->innerJoin('r', 'address', 'a', 'a.id = r.address_id')
+            ->innerJoin('a', 'zone', 'z', 'z.id = a.zone_id')
+            ->innerJoin('z', 'city', 'c', 'c.id = z.city_id')
+            ->orderBy('a.street')
+            ->addOrderBy('a.house_number')
+            ->addOrderBy('a.house_number_addition')
             ->addOrderBy('r.id')
             ->setFirstResult($query->pagination->offset())
             ->setMaxResults($query->pagination->limit);
@@ -37,12 +41,21 @@ final readonly class DoctrineListResidentsHandler implements ListResidentsHandle
         }
 
         $residents = [];
-        /** @var array{id: string, municipality_id: string, address: string} $row */
+        /** @var array{
+         *     id: string, municipality_id: string, street: string, house_number: int|string,
+         *     house_number_addition: ?string, postal_code: string
+         * } $row */
         foreach ($builder->executeQuery()->iterateAssociative() as $row) {
             $residents[] = new ResidentView(
                 $row['id'],
                 $row['municipality_id'],
-                $row['address'],
+                sprintf(
+                    '%s %s%s, %s',
+                    $row['street'],
+                    $row['house_number'],
+                    $row['house_number_addition'] ?? '',
+                    $row['postal_code'],
+                ),
             );
         }
 
