@@ -4,6 +4,9 @@ deptrac:
         - ./src
 
     layers:
+        - name: Resident
+          collectors:
+              - { type: directory, value: 'src/Resident/.*' }
         - name: Shared
           collectors:
               - { type: directory, value: 'src/Shared/.*' }
@@ -15,5 +18,6 @@ deptrac:
               - { type: classLike, value: '^Symfony\\' }
 
     ruleset:
+        Resident: [Shared, Symfony]
         Shared: [Symfony]
         Kernel: [Symfony]
