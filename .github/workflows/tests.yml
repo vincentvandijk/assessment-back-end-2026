@@ -35,6 +35,10 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: just composer php-cs-fixer
 
+      - name: Run Deptrac
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: just composer deptrac
+
       - name: Stop and remove containers
         if: always()
         run: just --yes docker-down

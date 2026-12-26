@@ -11,6 +11,7 @@
         "symfony/yaml": "^8.2"
     },
     "require-dev": {
+        "deptrac/deptrac": "^4.7",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^13.5"
@@ -27,12 +28,14 @@
         "sort-packages": true
     },
     "scripts": {
+        "deptrac": "deptrac analyse",
         "php-cs-fixer": "php-cs-fixer check --diff",
         "php-cs-fixer:fix": "php-cs-fixer fix",
         "phpstan": "phpstan analyse",
         "phpunit": "phpunit",
         "phpunit:unit": "phpunit --testsuite Unit",
         "test": [
+            "@deptrac",
             "@php-cs-fixer",
             "@phpstan",
             "@phpunit"

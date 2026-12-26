@@ -1,0 +1,28 @@
+deptrac:
+    cache_file: var/cache/deptrac/deptrac.cache
+    paths:
+        - ./src
+
+    layers:
+        - name: FizzBuzz
+          collectors:
+              - { type: directory, value: 'src/FizzBuzz/.*' }
+        - name: PartitionList
+          collectors:
+              - { type: directory, value: 'src/PartitionList/.*' }
+        - name: PeriodMondays
+          collectors:
+              - { type: directory, value: 'src/PeriodMondays/.*' }
+        - name: Shared
+          collectors:
+              - { type: directory, value: 'src/Shared/.*' }
+        - name: Symfony
+          collectors:
+              - { type: classLike, value: '^Symfony\\' }
+
+    ruleset:
+        FizzBuzz: [Shared, Symfony]
+        PartitionList: [Shared, Symfony]
+        PeriodMondays: [Shared, Symfony]
+        Shared: [Symfony]
+        Kernel: [Symfony]
