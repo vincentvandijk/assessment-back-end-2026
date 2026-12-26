@@ -28,6 +28,7 @@ jobs:
         run: just composer phpunit
 
       - name: Run PHPStan
+        if: ${{ !cancelled() }}
         run: just composer phpstan
 
       - name: Stop and remove containers
