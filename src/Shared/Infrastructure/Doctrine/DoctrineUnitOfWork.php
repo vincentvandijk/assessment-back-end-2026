@@ -13,7 +13,12 @@ final readonly class DoctrineUnitOfWork implements UnitOfWork
     {
     }
 
-    public function commit(): void
+    public function transactional(callable $operation): mixed
+    {
+        return $this->entityManager->wrapInTransaction(static fn () => $operation());
+    }
+
+    public function flush(): void
     {
         $this->entityManager->flush();
     }

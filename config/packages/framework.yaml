@@ -1,0 +1,5 @@
+framework:
+    serializer: true
+    property_info: true
+    validation:
+        enable_attributes: true

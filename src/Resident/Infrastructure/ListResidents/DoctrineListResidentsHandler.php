@@ -9,7 +9,6 @@ use App\Resident\Application\ListResidents\ListResidentsQuery;
 use App\Resident\Application\ResidentView;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception;
-use Doctrine\DBAL\ParameterType;
 
 final readonly class DoctrineListResidentsHandler implements ListResidentsHandler
 {
@@ -37,7 +36,7 @@ final readonly class DoctrineListResidentsHandler implements ListResidentsHandle
         if ($query->municipalityId !== null) {
             $builder
                 ->where('c.municipality_id = :municipalityId')
-                ->setParameter('municipalityId', $query->municipalityId, ParameterType::STRING);
+                ->setParameter('municipalityId', $query->municipalityId);
         }
 
         $residents = [];

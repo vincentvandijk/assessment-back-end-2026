@@ -4,6 +4,9 @@ deptrac:
         - ./src
 
     layers:
+        - name: Api
+          collectors:
+              - { type: directory, value: 'src/[^/]+/Api/.*' }
         - name: Domain
           collectors:
               - { type: directory, value: 'src/[^/]+/Domain/.*' }
@@ -34,8 +37,9 @@ deptrac:
               - { type: classLike, value: '^Doctrine\\(?!ORM\\Mapping\\)' }
 
     ruleset:
+        Api: [SymfonyStandalone]
         Domain: [SymfonyStandalone, DoctrineMapping]
-        Application: [Domain]
-        Infrastructure: [Application, Domain, SymfonyStandalone, SymfonyFramework, DoctrineMapping, Doctrine]
+        Application: [Api, Domain, SymfonyStandalone]
+        Infrastructure: [Api, Application, Domain, SymfonyStandalone, SymfonyFramework, DoctrineMapping, Doctrine]
         Presentation: [Application, Domain, SymfonyStandalone, SymfonyFramework]
         Kernel: [SymfonyStandalone, SymfonyFramework]

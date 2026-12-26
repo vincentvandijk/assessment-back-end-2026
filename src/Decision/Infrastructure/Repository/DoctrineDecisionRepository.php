@@ -8,10 +8,12 @@ use App\Decision\Domain\Exception\DecisionNotFound;
 use App\Decision\Domain\Model\Decision;
 use App\Decision\Domain\Repository\DecisionRepository;
 use DateTimeImmutable;
+use Doctrine\DBAL\LockMode;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Exception\ORMException;
 use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\Query;
 use InvalidArgumentException;
 use Symfony\Component\Uid\UuidV7;
 
@@ -22,16 +24,17 @@ final readonly class DoctrineDecisionRepository implements DecisionRepository
     }
 
     /** @throws ORMException */
-    public function get(UuidV7 $id): Decision
+    public function get(UuidV7 $id, bool $forUpdate = false): Decision
     {
-        return $this->entityManager->find(Decision::class, (string) $id) ?? throw new DecisionNotFound($id);
+        $lock = $forUpdate ? LockMode::PESSIMISTIC_WRITE : null;
+
+        return $this->entityManager->find(Decision::class, (string) $id, $lock) ?? throw new DecisionNotFound($id);
     }
 
     /** @throws NonUniqueResultException */
-    public function findActiveForResident(UuidV7 $residentId): ?Decision
+    public function findActiveForResident(UuidV7 $residentId, bool $forUpdate = false): ?Decision
     {
-        /** @var Decision|null $decision */
-        $decision = $this->entityManager->createQueryBuilder()
+        $query = $this->entityManager->createQueryBuilder()
             ->select('d')
             ->from(Decision::class, 'd')
             ->where('d.residentId = :residentId')
@@ -40,8 +43,15 @@ final readonly class DoctrineDecisionRepository implements DecisionRepository
             ->andWhere('(d.stoppedAt IS NULL OR d.stoppedAt > :now)')
             ->setParameter('residentId', (string) $residentId, Types::GUID)
             ->setParameter('now', new DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
-            ->getQuery()
-            ->getOneOrNullResult();
+            ->getQuery();
+
+        if ($forUpdate) {
+            $query->setLockMode(LockMode::PESSIMISTIC_WRITE);
+            $query->setHint(Query::HINT_REFRESH, true);
+        }
+
+        /** @var Decision|null $decision */
+        $decision = $query->getOneOrNullResult();
 
         return $decision;
     }

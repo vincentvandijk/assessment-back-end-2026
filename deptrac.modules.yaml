@@ -6,13 +6,25 @@ deptrac:
     layers:
         - name: Decision
           collectors:
-              - { type: directory, value: 'src/Decision/.*' }
+              - { type: directory, value: 'src/Decision/(?!Api/).*' }
         - name: Geography
           collectors:
               - { type: directory, value: 'src/Geography/.*' }
         - name: Resident
           collectors:
               - { type: directory, value: 'src/Resident/.*' }
+        - name: TaxiCompany
+          collectors:
+              - { type: directory, value: 'src/TaxiCompany/(?!Api/).*' }
+        - name: Ride
+          collectors:
+              - { type: directory, value: 'src/Ride/.*' }
+        - name: DecisionApi
+          collectors:
+              - { type: directory, value: 'src/Decision/Api/.*' }
+        - name: TaxiCompanyApi
+          collectors:
+              - { type: directory, value: 'src/TaxiCompany/Api/.*' }
         - name: Shared
           collectors:
               - { type: directory, value: 'src/Shared/.*' }
@@ -27,7 +39,11 @@ deptrac:
               - { type: classLike, value: '^Doctrine\\' }
 
     ruleset:
-        Decision: [Shared, Symfony, Doctrine]
+        Decision: [DecisionApi, Shared, Symfony, Doctrine]
+        TaxiCompany: [TaxiCompanyApi, Shared, Symfony, Doctrine]
+        Ride: [DecisionApi, TaxiCompanyApi, Shared, Symfony, Doctrine]
+        DecisionApi: [Symfony]
+        TaxiCompanyApi: [Symfony]
         Geography: [Shared, Symfony, Doctrine]
         Resident: [Shared, Symfony, Doctrine]
         Shared: [Symfony, Doctrine]

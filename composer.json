@@ -11,8 +11,11 @@
         "doctrine/orm": "^3.8",
         "symfony/console": "^8.2",
         "symfony/framework-bundle": "^8.2",
+        "symfony/property-access": "^8.2",
         "symfony/runtime": "^8.2",
+        "symfony/serializer": "^8.2",
         "symfony/uid": "^8.2",
+        "symfony/validator": "^8.2",
         "symfony/yaml": "^8.2"
     },
     "require-dev": {

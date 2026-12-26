@@ -11,9 +11,9 @@ use Symfony\Component\Uid\UuidV7;
 interface DecisionRepository
 {
     /** @throws DecisionNotFound */
-    public function get(UuidV7 $id): Decision;
+    public function get(UuidV7 $id, bool $forUpdate = false): Decision;
 
-    public function findActiveForResident(UuidV7 $residentId): ?Decision;
+    public function findActiveForResident(UuidV7 $residentId, bool $forUpdate = false): ?Decision;
 
     public function add(Decision $decision): void;
 
