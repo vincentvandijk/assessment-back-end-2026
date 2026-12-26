@@ -1,6 +1,6 @@
 set minimum-version := "1.55.0"
 set default-list := true
-set positional-arguments
+set positional-arguments := true
 
 # Build images, start the containers and install Composer dependencies
 init: docker-build docker-up
