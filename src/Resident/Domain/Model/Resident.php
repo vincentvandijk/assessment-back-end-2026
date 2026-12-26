@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Resident\Domain\Model;
 
+use App\Geography\Domain\Model\City;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Uid\UuidV7;
@@ -17,8 +18,9 @@ final readonly class Resident
     private string $id;
 
     public function __construct(
-        #[ORM\Column(name: 'town_id')]
-        private int $townId,
+        #[ORM\ManyToOne]
+        #[ORM\JoinColumn(name: 'city_id', nullable: false)]
+        private City $city,
         #[ORM\Column]
         private string $address,
     ) {
@@ -30,9 +32,9 @@ final readonly class Resident
         return UuidV7::fromString($this->id);
     }
 
-    public function townId(): int
+    public function city(): City
     {
-        return $this->townId;
+        return $this->city;
     }
 
     public function address(): string

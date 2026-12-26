@@ -12,6 +12,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Uid\UuidV7;
 
 final class ListResidentsController
 {
@@ -19,14 +20,18 @@ final class ListResidentsController
     public function __invoke(
         ListResidentsHandler $handler,
         #[MapQueryParameter(validationFailedStatusCode: 400)]
-        ?int $townId = null,
+        ?string $municipalityId = null,
         #[MapQueryParameter(validationFailedStatusCode: 400)]
         int $page = 1,
         #[MapQueryParameter(validationFailedStatusCode: 400)]
         int $limit = 25,
     ): JsonResponse {
+        if ($municipalityId !== null && !UuidV7::isValid($municipalityId)) {
+            throw new BadRequestHttpException('Municipality ID must be a UUID v7.');
+        }
+
         try {
-            $query = new ListResidentsQuery($townId, new Pagination($page, $limit));
+            $query = new ListResidentsQuery($municipalityId, new Pagination($page, $limit));
         } catch (InvalidArgumentException $exception) {
             throw new BadRequestHttpException($exception->getMessage(), $exception);
         }

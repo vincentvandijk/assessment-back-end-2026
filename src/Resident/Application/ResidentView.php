@@ -8,7 +8,7 @@ final readonly class ResidentView
 {
     public function __construct(
         public string $id,
-        public int $townId,
+        public string $municipalityId,
         public string $address,
     ) {
     }

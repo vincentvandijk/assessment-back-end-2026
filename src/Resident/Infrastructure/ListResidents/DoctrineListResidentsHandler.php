@@ -22,25 +22,26 @@ final readonly class DoctrineListResidentsHandler implements ListResidentsHandle
     {
         $builder = $this->connection
             ->createQueryBuilder()
-            ->select('id', 'town_id', 'address')
-            ->from('resident')
-            ->orderBy('address')
-            ->addOrderBy('id')
+            ->select('r.id', 'c.municipality_id', 'r.address')
+            ->from('resident', 'r')
+            ->innerJoin('r', 'city', 'c', 'c.id = r.city_id')
+            ->orderBy('r.address')
+            ->addOrderBy('r.id')
             ->setFirstResult($query->pagination->offset())
             ->setMaxResults($query->pagination->limit);
 
-        if ($query->townId !== null) {
+        if ($query->municipalityId !== null) {
             $builder
-                ->where('town_id = :townId')
-                ->setParameter('townId', $query->townId, ParameterType::INTEGER);
+                ->where('c.municipality_id = :municipalityId')
+                ->setParameter('municipalityId', $query->municipalityId, ParameterType::STRING);
         }
 
         $residents = [];
-        /** @var array{id: string, town_id: int|string, address: string} $row */
+        /** @var array{id: string, municipality_id: string, address: string} $row */
         foreach ($builder->executeQuery()->iterateAssociative() as $row) {
             $residents[] = new ResidentView(
                 $row['id'],
-                (int) $row['town_id'],
+                $row['municipality_id'],
                 $row['address'],
             );
         }
