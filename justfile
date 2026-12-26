@@ -5,6 +5,11 @@ set positional-arguments := true
 # Build images, start the containers and install Composer dependencies
 init: docker-build docker-up
     just composer install --no-interaction --prefer-dist --optimize-autoloader
+    just migrate
+
+# Apply all pending database migrations
+migrate:
+    just console doctrine:migrations:migrate --no-interaction
 
 # Build Docker images (pass --no-cache for a clean build)
 docker-build *ARGUMENTS:
