@@ -19,13 +19,17 @@ deptrac:
         - name: Kernel
           collectors:
               - { type: directory, value: 'src/Kernel\.php$' }
-        - name: Symfony
+        # Allow only explicitly selected standalone components in the domain.
+        - name: SymfonyStandalone
           collectors:
-              - { type: classLike, value: '^Symfony\\' }
+              - { type: classLike, value: '^Symfony\\Component\\Uid\\' }
+        - name: SymfonyFramework
+          collectors:
+              - { type: classLike, value: '^Symfony\\(?!Component\\Uid\\)' }
 
     ruleset:
-        Domain: []
+        Domain: [SymfonyStandalone]
         Application: [Domain]
-        Infrastructure: [Application, Domain, Symfony]
-        Presentation: [Application, Domain, Symfony]
-        Kernel: [Symfony]
+        Infrastructure: [Application, Domain, SymfonyStandalone, SymfonyFramework]
+        Presentation: [Application, Domain, SymfonyStandalone, SymfonyFramework]
+        Kernel: [SymfonyStandalone, SymfonyFramework]
