@@ -1,0 +1,16 @@
+doctrine:
+    dbal:
+        driver: pdo_mysql
+        host: mysql
+        dbname: '%env(MYSQL_DATABASE)%'
+        user: '%env(MYSQL_USER)%'
+        password: '%env(MYSQL_PASSWORD)%'
+        charset: utf8mb4
+        server_version: '8.4.0'
+    orm:
+        mappings:
+            App:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src'
+                prefix: App
