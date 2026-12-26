@@ -38,6 +38,15 @@ final class FizzBuzzCommandTest extends TestCase
         );
     }
 
+    public function testNonInteractiveModeUsesDefaultBoundsWithoutPrompting(): void
+    {
+        $result = $this->tester->run(interactive: false);
+
+        self::assertSame(Command::SUCCESS, $result->statusCode);
+        self::assertStringStartsWith("From: 1\nTo: 25\n\n", $result->getDisplay());
+        self::assertStringEndsWith("Step 25: Buzz\n", $result->getDisplay());
+    }
+
     public function testEmptyAnswersUseDefaultBounds(): void
     {
         $result = $this->tester->run(interactiveInputs: ['', '']);
