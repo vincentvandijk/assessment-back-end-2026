@@ -15,7 +15,7 @@ docker-up *ARGUMENTS:
     docker compose up --detach "$@"
 
 # Stop and remove the containers and project network
-[confirm("Stop and remove the containers and project network?")]
+[confirm("Stop and remove the containers and project network? [y/N]")]
 docker-down *ARGUMENTS:
     docker compose down "$@"
 
