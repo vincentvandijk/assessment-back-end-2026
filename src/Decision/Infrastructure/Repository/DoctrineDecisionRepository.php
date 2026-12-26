@@ -7,7 +7,6 @@ namespace App\Decision\Infrastructure\Repository;
 use App\Decision\Domain\Exception\DecisionNotFound;
 use App\Decision\Domain\Model\Decision;
 use App\Decision\Domain\Repository\DecisionRepository;
-use App\Resident\Domain\Model\Resident;
 use DateTimeImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
@@ -29,17 +28,17 @@ final readonly class DoctrineDecisionRepository implements DecisionRepository
     }
 
     /** @throws NonUniqueResultException */
-    public function findActiveForResident(Resident $resident): ?Decision
+    public function findActiveForResident(UuidV7 $residentId): ?Decision
     {
         /** @var Decision|null $decision */
         $decision = $this->entityManager->createQueryBuilder()
             ->select('d')
             ->from(Decision::class, 'd')
-            ->where('d.resident = :resident')
+            ->where('d.residentId = :residentId')
             ->andWhere('d.createdAt <= :now')
             ->andWhere('d.expiresAt > :now')
             ->andWhere('(d.stoppedAt IS NULL OR d.stoppedAt > :now)')
-            ->setParameter('resident', $resident)
+            ->setParameter('residentId', (string) $residentId, Types::GUID)
             ->setParameter('now', new DateTimeImmutable(), Types::DATETIME_IMMUTABLE)
             ->getQuery()
             ->getOneOrNullResult();

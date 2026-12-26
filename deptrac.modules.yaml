@@ -27,8 +27,8 @@ deptrac:
               - { type: classLike, value: '^Doctrine\\' }
 
     ruleset:
-        Decision: [Resident, Shared, Symfony, Doctrine]
+        Decision: [Shared, Symfony, Doctrine]
         Geography: [Shared, Symfony, Doctrine]
-        Resident: [Geography, Shared, Symfony, Doctrine]
+        Resident: [Shared, Symfony, Doctrine]
         Shared: [Symfony, Doctrine]
         Kernel: [Symfony]

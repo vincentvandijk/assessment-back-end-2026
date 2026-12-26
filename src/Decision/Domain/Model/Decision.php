@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Decision\Domain\Model;
 
-use App\Resident\Domain\Model\Resident;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use InvalidArgumentException;
@@ -19,10 +18,11 @@ final readonly class Decision
     #[ORM\Column(type: 'guid')]
     private string $id;
 
+    #[ORM\Column(name: 'resident_id', type: 'guid')]
+    private string $residentId;
+
     public function __construct(
-        #[ORM\ManyToOne(fetch: 'EAGER')]
-        #[ORM\JoinColumn(name: 'resident_id', nullable: false)]
-        private Resident $resident,
+        UuidV7 $residentId,
         #[ORM\Column]
         private int $budget,
         #[ORM\Column(name: 'created_at')]
@@ -37,6 +37,7 @@ final readonly class Decision
         }
 
         $this->id = (string) Uuid::v7();
+        $this->residentId = (string) $residentId;
     }
 
     public function id(): UuidV7
@@ -44,9 +45,9 @@ final readonly class Decision
         return UuidV7::fromString($this->id);
     }
 
-    public function resident(): Resident
+    public function residentId(): UuidV7
     {
-        return $this->resident;
+        return UuidV7::fromString($this->residentId);
     }
 
     public function budget(): int
