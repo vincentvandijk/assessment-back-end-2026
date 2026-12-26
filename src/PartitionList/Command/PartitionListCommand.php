@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\PartitionList\Command;
 
+use App\Shared\Presentation\Console\AbstractCommand;
 use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -20,7 +21,7 @@ use function sprintf;
     name: 'app:partition-list:print',
     description: 'Splits a list of integers into partitions of the requested size and prints each partition.',
 )]
-final class PartitionListCommand
+final class PartitionListCommand extends AbstractCommand
 {
     public function __invoke(
         SymfonyStyle $io,
@@ -31,32 +32,30 @@ final class PartitionListCommand
         #[Argument(description: 'The separator between integers. Defaults to a comma if omitted or empty.')]
         ?string $separator = null,
     ): int {
-        if ($numbers === null && $separator === null) {
-            /** @var string $separator */
-            $separator = $io->ask('Which separator would you like to use?', ',');
-        }
-
-        $separator = $this->resolveSeparator($separator);
-
         try {
-            /** @var list<int>|null $integers */
-            $integers = $numbers !== null
-                ? $this->parseNumbers($numbers, $separator)
-                : $io->ask(
-                    sprintf(
-                        'Which list should be partitioned? Enter integers like %s',
-                        implode($separator, [1, 2, 3]),
-                    ),
-                    validator: fn (?string $answer): array => $this->parseNumbers($answer, $separator),
-                );
+            $separator = $numbers === null
+                ? $this->resolveArgument(
+                    $io,
+                    $separator,
+                    'Which separator would you like to use?',
+                    $this->resolveSeparator(...),
+                    ',',
+                )
+                : $this->resolveSeparator($separator);
 
-            /** @var positive-int|null $size */
-            $size = $partitionSize !== null
-                ? $this->validatePartitionSize($partitionSize)
-                : $io->ask(
-                    'How many integers per partition? Enter a whole number greater than zero',
-                    validator: $this->validatePartitionSize(...),
-                );
+            $integers = $this->resolveArgument(
+                $io,
+                $numbers,
+                sprintf('Which list should be partitioned? Enter integers like %s', implode($separator, [1, 2, 3])),
+                fn (?string $answer): array => $this->parseNumbers($answer, $separator),
+            );
+
+            $size = $this->resolveArgument(
+                $io,
+                $partitionSize,
+                'How many integers per partition? Enter a whole number greater than zero',
+                $this->validatePartitionSize(...),
+            );
         } catch (InvalidArgumentException $exception) {
             $io->error($exception->getMessage());
 

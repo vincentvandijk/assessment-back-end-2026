@@ -4,8 +4,3 @@ parameters:
         - src
         - tests
     tmpDir: var/cache/phpstan
-    ignoreErrors:
-        # Text prompts pass string|null to validators, but Symfony declares mixed.
-        - identifier: argument.type
-          message: '#\$validator of method Symfony\\Component\\Console\\Style\\SymfonyStyle::ask\(\)#'
-          path: src/*/Command/*Command.php

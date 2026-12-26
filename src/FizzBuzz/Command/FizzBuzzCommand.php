@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\FizzBuzz\Command;
 
+use App\Shared\Presentation\Console\AbstractCommand;
 use InvalidArgumentException;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -18,7 +19,7 @@ use function sprintf;
     name: 'app:fizz-buzz:print',
     description: 'Prints FizzBuzz for a range of steps, including the first and last.'
 )]
-final class FizzBuzzCommand
+final class FizzBuzzCommand extends AbstractCommand
 {
     /**
      * Prints FizzBuzz steps for an inclusive range, prompting for missing bounds.
@@ -31,23 +32,21 @@ final class FizzBuzzCommand
         ?string $to = null,
     ): int {
         try {
-            /** @var positive-int $firstStep */
-            $firstStep = $from !== null
-                ? $this->validatePositiveInt($from)
-                : $io->ask(
-                    'What is the first step? Enter a whole number greater than zero.',
-                    '1',
-                    $this->validatePositiveInt(...),
-                );
+            $firstStep = $this->resolveArgument(
+                $io,
+                $from,
+                'What is the first step? Enter a whole number greater than zero.',
+                $this->validatePositiveInt(...),
+                '1',
+            );
 
-            /** @var positive-int $lastStep */
-            $lastStep = $to !== null
-                ? $this->validatePositiveInt($to)
-                : $io->ask(
-                    sprintf('What is the last step? Enter a whole number greater than %d.', $firstStep),
-                    (string) max(25, $firstStep + 1),
-                    $this->validatePositiveInt(...),
-                );
+            $lastStep = $this->resolveArgument(
+                $io,
+                $to,
+                sprintf('What is the last step? Enter a whole number greater than %d.', $firstStep),
+                $this->validatePositiveInt(...),
+                (string) max(25, $firstStep + 1),
+            );
         } catch (InvalidArgumentException $exception) {
             $io->error($exception->getMessage());
 
