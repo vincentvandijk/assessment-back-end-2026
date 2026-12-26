@@ -6,6 +6,7 @@ namespace App\Ride\Presentation\Http\Controller;
 
 use App\Ride\Application\BookRide\BookRideCommand;
 use App\Ride\Application\BookRide\BookRideHandler;
+use App\Ride\Application\RideView;
 use App\Ride\Presentation\Http\Request\BookRideRequest;
 use DomainException;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -29,13 +30,6 @@ final class BookRideController
             return new JsonResponse(['error' => $exception->getMessage()], 409);
         }
 
-        return new JsonResponse([
-            'id' => (string) $ride->id(),
-            'taxiCompanyId' => (string) $ride->taxiCompanyId(),
-            'decisionId' => (string) $ride->decisionId(),
-            'amount' => $ride->amount(),
-            'status' => $ride->status()->value,
-            'bookedAt' => $ride->bookedAt()->format(DATE_ATOM),
-        ], 201);
+        return new JsonResponse(RideView::fromRide($ride), 201);
     }
 }
