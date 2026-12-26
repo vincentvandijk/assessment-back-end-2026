@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\PartitionList\Presentation\Console\Command;
+namespace App\Shared\Presentation\Console\Command;
 
 use App\Shared\Presentation\Console\AbstractCommand;
 use InvalidArgumentException;

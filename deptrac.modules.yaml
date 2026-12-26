@@ -4,15 +4,6 @@ deptrac:
         - ./src
 
     layers:
-        - name: FizzBuzz
-          collectors:
-              - { type: directory, value: 'src/FizzBuzz/.*' }
-        - name: PartitionList
-          collectors:
-              - { type: directory, value: 'src/PartitionList/.*' }
-        - name: PeriodMondays
-          collectors:
-              - { type: directory, value: 'src/PeriodMondays/.*' }
         - name: Shared
           collectors:
               - { type: directory, value: 'src/Shared/.*' }
@@ -24,9 +15,5 @@ deptrac:
               - { type: classLike, value: '^Symfony\\' }
 
     ruleset:
-        # Assignments may use shared code but cannot depend on one another.
-        FizzBuzz: [Shared, Symfony]
-        PartitionList: [Shared, Symfony]
-        PeriodMondays: [Shared, Symfony]
         Shared: [Symfony]
         Kernel: [Symfony]

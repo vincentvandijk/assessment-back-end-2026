@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Unit\PeriodMondays\Presentation\Console\Command;
+namespace App\Tests\Unit\Shared\Presentation\Console\Command;
 
-use App\PeriodMondays\Presentation\Console\Command\PeriodMondaysCommand;
+use App\Shared\Presentation\Console\Command\PeriodMondaysCommand;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
