@@ -28,7 +28,18 @@
         "sort-packages": true
     },
     "scripts": {
-        "deptrac": "deptrac analyse",
+        "deptrac": [
+            "@deptrac:modules",
+            "@deptrac:layers"
+        ],
+        "deptrac:layers": [
+            "deptrac analyse --config-file=deptrac.layers.yaml",
+            "deptrac debug:unassigned --config-file=deptrac.layers.yaml"
+        ],
+        "deptrac:modules": [
+            "deptrac analyse --config-file=deptrac.modules.yaml",
+            "deptrac debug:unassigned --config-file=deptrac.modules.yaml"
+        ],
         "php-cs-fixer": "php-cs-fixer check --diff",
         "php-cs-fixer:fix": "php-cs-fixer fix",
         "phpstan": "phpstan analyse",

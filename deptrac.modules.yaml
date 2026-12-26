@@ -1,5 +1,5 @@
 deptrac:
-    cache_file: var/cache/deptrac/deptrac.cache
+    cache_file: var/cache/deptrac/modules.cache
     paths:
         - ./src
 
@@ -16,11 +16,15 @@ deptrac:
         - name: Shared
           collectors:
               - { type: directory, value: 'src/Shared/.*' }
+        - name: Kernel
+          collectors:
+              - { type: directory, value: 'src/Kernel\.php$' }
         - name: Symfony
           collectors:
               - { type: classLike, value: '^Symfony\\' }
 
     ruleset:
+        # Assignments may use shared code but cannot depend on one another.
         FizzBuzz: [Shared, Symfony]
         PartitionList: [Shared, Symfony]
         PeriodMondays: [Shared, Symfony]

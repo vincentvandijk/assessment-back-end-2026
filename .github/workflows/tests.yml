@@ -35,9 +35,13 @@ jobs:
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: just composer php-cs-fixer
 
-      - name: Run Deptrac
+      - name: Run Deptrac (module dependencies)
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        run: just composer deptrac
+        run: just composer deptrac:modules
+
+      - name: Run Deptrac (layer dependencies)
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: just composer deptrac:layers
 
       - name: Stop and remove containers
         if: always()

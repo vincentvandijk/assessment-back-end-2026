@@ -1,0 +1,31 @@
+deptrac:
+    cache_file: var/cache/deptrac/layers.cache
+    paths:
+        - ./src
+
+    layers:
+        - name: Domain
+          collectors:
+              - { type: directory, value: 'src/[^/]+/Domain/.*' }
+        - name: Application
+          collectors:
+              - { type: directory, value: 'src/[^/]+/Application/.*' }
+        - name: Infrastructure
+          collectors:
+              - { type: directory, value: 'src/[^/]+/Infrastructure/.*' }
+        - name: Presentation
+          collectors:
+              - { type: directory, value: 'src/[^/]+/Presentation/.*' }
+        - name: Kernel
+          collectors:
+              - { type: directory, value: 'src/Kernel\.php$' }
+        - name: Symfony
+          collectors:
+              - { type: classLike, value: '^Symfony\\' }
+
+    ruleset:
+        Domain: []
+        Application: [Domain]
+        Infrastructure: [Application, Domain, Symfony]
+        Presentation: [Application, Domain, Symfony]
+        Kernel: [Symfony]
