@@ -31,7 +31,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: just composer phpstan
 
-      - name: Check coding style with PHP-CS-Fixer
+      - name: Run PHP-CS-Fixer
         if: ${{ !cancelled() }}
         run: just composer php-cs-fixer
 
