@@ -31,6 +31,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: just composer phpstan
 
+      - name: Check coding style with PHP-CS-Fixer
+        if: ${{ !cancelled() }}
+        run: just composer php-cs-fixer
+
       - name: Stop and remove containers
         if: always()
         run: just --yes docker-down
