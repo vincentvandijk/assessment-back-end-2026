@@ -5,6 +5,7 @@
     "license": "proprietary",
     "require": {
         "php": "~8.5.0",
+        "ext-pdo_mysql": "*",
         "symfony/console": "^8.2",
         "symfony/framework-bundle": "^8.2",
         "symfony/runtime": "^8.2",
