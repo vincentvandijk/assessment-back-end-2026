@@ -28,11 +28,11 @@ jobs:
         run: just composer phpunit
 
       - name: Run PHPStan
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: just composer phpstan
 
       - name: Run PHP-CS-Fixer
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: just composer php-cs-fixer
 
       - name: Stop and remove containers
