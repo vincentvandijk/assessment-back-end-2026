@@ -8,4 +8,4 @@ use PhpCsFixer\Finder;
 return (new Config())
     ->setRules(['@PSR12' => true])
     ->setFinder(Finder::create()->in([__DIR__ . '/src', __DIR__ . '/tests']))
-    ->setCacheFile(__DIR__ . '/var/cache/php-cs-fixer.cache');
+    ->setCacheFile(__DIR__ . '/var/cache/php-cs-fixer/php-cs-fixer.cache');
