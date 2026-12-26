@@ -24,6 +24,8 @@ services:
 
   mysql:
     build: .docker/mysql
+    ports:
+      - "127.0.0.1:3306:3306"
     environment:
       <<: *database
       MYSQL_RANDOM_ROOT_PASSWORD: "yes"
