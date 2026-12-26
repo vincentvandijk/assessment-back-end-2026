@@ -1,4 +1,4 @@
-FROM php:8.6.1-fpm-trixie
+FROM php:8.5-fpm-trixie
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libonig-dev libonig5 unzip \
