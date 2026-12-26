@@ -12,11 +12,15 @@ use function is_string;
 abstract class AbstractCommand
 {
     /**
-     * @template T
-     * @param callable(?string): T $validator
+     * Validates a supplied argument or prompts the user when it is omitted. Invalid interactive answers trigger
+     * another prompt. In non-interactive mode, an omitted argument uses the validated default or returns null if none
+     * is set.
      *
-     * @return ($default is null ? T|null : T)
-     * @throws InvalidArgumentException If a supplied argument is invalid.
+     * @template TValue
+     * @param callable(?string): TValue $validator
+     *
+     * @return ($default is null ? TValue|null : TValue)
+     * @throws InvalidArgumentException If a supplied argument or non-interactive default is invalid.
      */
     protected function resolveArgument(
         SymfonyStyle $io,
