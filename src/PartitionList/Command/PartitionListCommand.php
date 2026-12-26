@@ -32,12 +32,14 @@ final class PartitionListCommand
         ?string $separator = null,
     ): int {
         if ($numbers === null && $separator === null) {
+            /** @var string $separator */
             $separator = $io->ask('Which separator would you like to use?', ',');
         }
 
         $separator = $this->resolveSeparator($separator);
 
         try {
+            /** @var list<int>|null $integers */
             $integers = $numbers !== null
                 ? $this->parseNumbers($numbers, $separator)
                 : $io->ask(
@@ -48,7 +50,8 @@ final class PartitionListCommand
                     validator: fn (?string $answer): array => $this->parseNumbers($answer, $separator),
                 );
 
-            $partitionSize = $partitionSize !== null
+            /** @var positive-int|null $size */
+            $size = $partitionSize !== null
                 ? $this->validatePartitionSize($partitionSize)
                 : $io->ask(
                     'How many integers per partition? Enter a whole number greater than zero',
@@ -60,30 +63,34 @@ final class PartitionListCommand
             return Command::INVALID;
         }
 
-        if ($integers === null || $partitionSize === null) {
+        if ($integers === null || $size === null) {
             $io->error('Both numbers and partition-size are required.');
 
             return Command::INVALID;
         }
 
         $io->writeln(sprintf('List: [%s]', implode(', ', $integers)));
-        $io->writeln(sprintf('Partition size: %d', $partitionSize));
+        $io->writeln(sprintf('Partition size: %d', $size));
         $io->writeln(sprintf('Separator: %s', $separator));
         $io->newLine();
 
-        foreach (array_chunk($integers, $partitionSize) as $index => $partition) {
+        foreach (array_chunk($integers, $size) as $index => $partition) {
             $io->writeln(sprintf('Partition %d: [%s]', $index + 1, implode(', ', $partition)));
         }
 
         return Command::SUCCESS;
     }
 
+    /** @return non-empty-string */
     private function resolveSeparator(?string $separator): string
     {
         return $separator === null || $separator === '' ? ',' : $separator;
     }
 
-    /** @return list<int> */
+    /**
+     * @param non-empty-string $separator
+     * @return list<int>
+     */
     private function parseNumbers(?string $numbers, string $separator): array
     {
         $integers = [];
@@ -100,6 +107,7 @@ final class PartitionListCommand
         return $integers;
     }
 
+    /** @return positive-int */
     private function validatePartitionSize(?string $partitionSize): int
     {
         $partitionSize = filter_var($partitionSize, FILTER_VALIDATE_INT, [

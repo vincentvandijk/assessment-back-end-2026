@@ -11,6 +11,7 @@
         "symfony/yaml": "^8.2"
     },
     "require-dev": {
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^13.5"
     },
     "autoload": {
@@ -25,7 +26,12 @@
         "sort-packages": true
     },
     "scripts": {
-        "test": "phpunit",
-        "test:unit": "phpunit --testsuite Unit"
+        "phpstan": "phpstan analyse",
+        "phpunit": "phpunit",
+        "phpunit:unit": "phpunit --testsuite Unit",
+        "test": [
+            "@phpstan",
+            "@phpunit"
+        ]
     }
 }

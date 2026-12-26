@@ -30,7 +30,8 @@ final class FizzBuzzCommand
         ?string $to = null,
     ): int {
         try {
-            $from = $from !== null
+            /** @var positive-int $firstStep */
+            $firstStep = $from !== null
                 ? $this->validatePositiveInt($from)
                 : $io->ask(
                     'What is the first step? Enter a whole number greater than zero.',
@@ -38,11 +39,12 @@ final class FizzBuzzCommand
                     $this->validatePositiveInt(...),
                 );
 
-            $to = $to !== null
+            /** @var positive-int $lastStep */
+            $lastStep = $to !== null
                 ? $this->validatePositiveInt($to)
                 : $io->ask(
-                    sprintf('What is the last step? Enter a whole number greater than %d.', $from),
-                    (string) max(25, $from + 1),
+                    sprintf('What is the last step? Enter a whole number greater than %d.', $firstStep),
+                    (string) max(25, $firstStep + 1),
                     $this->validatePositiveInt(...),
                 );
         } catch (InvalidArgumentException $exception) {
@@ -51,17 +53,17 @@ final class FizzBuzzCommand
             return Command::INVALID;
         }
 
-        if ($from >= $to) {
-            $io->error(sprintf('The last step (%d) must be greater than the first step (%d).', $to, $from));
+        if ($firstStep >= $lastStep) {
+            $io->error(sprintf('The last step (%d) must be greater than the first step (%d).', $lastStep, $firstStep));
 
             return Command::INVALID;
         }
 
-        $io->writeln(sprintf('From: %d', $from));
-        $io->writeln(sprintf('To: %d', $to));
+        $io->writeln(sprintf('From: %d', $firstStep));
+        $io->writeln(sprintf('To: %d', $lastStep));
         $io->newLine();
 
-        for ($i = $from ; $i <= $to ; $i++) {
+        for ($i = $firstStep ; $i <= $lastStep ; $i++) {
             $io->writeln(sprintf('Step %d: %s', $i, $this->fizzBuzz($i)));
         }
 

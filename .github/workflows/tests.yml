@@ -1,4 +1,4 @@
-name: PHPUnit
+name: Tests
 
 on: [push]
 
@@ -6,7 +6,7 @@ permissions:
   contents: read
 
 jobs:
-  phpunit:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -21,10 +21,14 @@ jobs:
         run: just docker up --build --detach --wait php-fpm
 
       - name: Install dependencies
+        id: dependencies
         run: just composer install --no-interaction --prefer-dist --no-progress
 
       - name: Run PHPUnit
-        run: just composer test
+        run: just composer phpunit
+
+      - name: Run PHPStan
+        run: just composer phpstan
 
       - name: Stop and remove containers
         if: always()

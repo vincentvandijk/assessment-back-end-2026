@@ -81,6 +81,7 @@ final class FizzBuzzCommandTest extends TestCase
         self::assertStringNotContainsString('Step ', $result->getDisplay());
     }
 
+    /** @return iterable<string, array{string, string}> */
     public static function invalidRanges(): iterable
     {
         yield 'equal bounds' => ['3', '3'];
@@ -97,6 +98,7 @@ final class FizzBuzzCommandTest extends TestCase
         self::assertStringNotContainsString('Step ', $result->getDisplay());
     }
 
+    /** @return iterable<string, array{string, string}> */
     public static function invalidArguments(): iterable
     {
         yield 'zero' => ['0', '5'];

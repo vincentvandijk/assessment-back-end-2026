@@ -45,6 +45,7 @@ final class PartitionListCommandTest extends TestCase
         self::assertStringEndsWith("Partition 1: [1, 2]\nPartition 2: [3]\n", $result->getDisplay());
     }
 
+    /** @return iterable<string, array{string, string}> */
     public static function customSeparators(): iterable
     {
         yield 'pipe' => ['1|2|3', '|'];
@@ -135,6 +136,7 @@ final class PartitionListCommandTest extends TestCase
         self::assertStringNotContainsString('List:', $result->getDisplay());
     }
 
+    /** @return iterable<string, array{string, string}> */
     public static function invalidArguments(): iterable
     {
         yield 'empty entry' => ['1,,3', '2'];
