@@ -30,10 +30,9 @@ final readonly class BookRideHandler
             $taxiCompanyId = ($this->findTaxiCompany)($query)
                 ?? throw new DomainException("No taxi company is assigned to the resident's zone.");
 
-            $decisionId = ($this->reserveBudget)(
-                new ReserveBudgetCommand($command->residentId, $command->amount),
-            );
-            $ride = new Ride($taxiCompanyId, $decisionId, $command->amount);
+            $reservation = new ReserveBudgetCommand($command->residentId, $command->amount);
+            $decisionBudgetId = ($this->reserveBudget)($reservation);
+            $ride = new Ride($taxiCompanyId, $decisionBudgetId, $command->amount, $reservation->bookedAt);
             $this->rides->add($ride);
 
             return $ride;

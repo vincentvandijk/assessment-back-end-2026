@@ -34,7 +34,7 @@ final readonly class DoctrineListTaxiCompanyRidesHandler implements ListTaxiComp
 
         $companyId = (string) $query->taxiCompanyId;
         $rows = $this->connection->iterateAssociative(
-            'SELECT id, decision_id, amount, status, booked_at
+            'SELECT id, decision_budget_id, amount, status, booked_at
              FROM ride
              WHERE taxi_company_id = :companyId
              ORDER BY booked_at DESC, id DESC',
@@ -42,12 +42,12 @@ final readonly class DoctrineListTaxiCompanyRidesHandler implements ListTaxiComp
         );
 
         $rides = [];
-        /** @var array{id: string, decision_id: string, amount: int|string, status: string, booked_at: string} $row */
+        /** @var array{id: string, decision_budget_id: string, amount: int|string, status: string, booked_at: string} $row */
         foreach ($rows as $row) {
             $rides[] = new RideView(
                 $row['id'],
                 $companyId,
-                $row['decision_id'],
+                $row['decision_budget_id'],
                 (int) $row['amount'],
                 $row['status'],
                 new DateTimeImmutable($row['booked_at'])->format(DATE_ATOM),

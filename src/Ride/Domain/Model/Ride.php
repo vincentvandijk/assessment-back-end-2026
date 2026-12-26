@@ -22,20 +22,19 @@ final class Ride
     #[ORM\Column(name: 'taxi_company_id', type: 'guid')]
     private string $taxiCompanyId;
 
-    #[ORM\Column(name: 'decision_id', type: 'guid')]
-    private string $decisionId;
+    #[ORM\Column(name: 'decision_budget_id', type: 'guid')]
+    private string $decisionBudgetId;
 
     #[ORM\Column(length: 16)]
     private RideStatus $status = RideStatus::Booked;
 
-    #[ORM\Column(name: 'booked_at')]
-    private DateTimeImmutable $bookedAt;
-
     public function __construct(
         UuidV7 $taxiCompanyId,
-        UuidV7 $decisionId,
+        UuidV7 $decisionBudgetId,
         #[ORM\Column]
         private readonly int $amount,
+        #[ORM\Column(name: 'booked_at')]
+        private readonly DateTimeImmutable $bookedAt = new DateTimeImmutable(),
     ) {
         if ($amount <= 0) {
             throw new InvalidArgumentException('The ride amount must be positive.');
@@ -43,8 +42,7 @@ final class Ride
 
         $this->id = (string) Uuid::v7();
         $this->taxiCompanyId = (string) $taxiCompanyId;
-        $this->decisionId = (string) $decisionId;
-        $this->bookedAt = new DateTimeImmutable();
+        $this->decisionBudgetId = (string) $decisionBudgetId;
     }
 
     public function id(): UuidV7
@@ -57,9 +55,9 @@ final class Ride
         return UuidV7::fromString($this->taxiCompanyId);
     }
 
-    public function decisionId(): UuidV7
+    public function decisionBudgetId(): UuidV7
     {
-        return UuidV7::fromString($this->decisionId);
+        return UuidV7::fromString($this->decisionBudgetId);
     }
 
     public function amount(): int

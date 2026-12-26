@@ -31,7 +31,7 @@ final class AssessmentPurgerFactory implements PurgerFactory
             public function purge(): void
             {
                 // Doctrine's association graph omits foreign keys between modules.
-                $tables = ['ride', 'decision', 'resident', 'address', 'zone', 'city', 'municipality', 'taxi_company'];
+                $tables = ['ride', 'decision_budget', 'decision', 'resident', 'address', 'zone', 'city', 'municipality', 'taxi_company'];
                 foreach (array_diff($tables, $this->excluded) as $table) {
                     $this->em->getConnection()->executeStatement('DELETE FROM ' . $table);
                 }

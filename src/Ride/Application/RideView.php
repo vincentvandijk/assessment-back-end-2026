@@ -11,7 +11,7 @@ final readonly class RideView
     public function __construct(
         public string $id,
         public string $taxiCompanyId,
-        public string $decisionId,
+        public string $decisionBudgetId,
         public int $amount,
         public string $status,
         public string $bookedAt,
@@ -23,7 +23,7 @@ final readonly class RideView
         return new self(
             (string) $ride->id(),
             (string) $ride->taxiCompanyId(),
-            (string) $ride->decisionId(),
+            (string) $ride->decisionBudgetId(),
             $ride->amount(),
             $ride->status()->value,
             $ride->bookedAt()->format(DATE_ATOM),

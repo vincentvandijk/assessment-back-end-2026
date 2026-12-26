@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Decision\Domain\Model;
 
-use App\Decision\Domain\Exception\InsufficientBudget;
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;
 use InvalidArgumentException;
@@ -22,13 +21,10 @@ final class Decision
     #[ORM\Column(name: 'resident_id', type: 'guid')]
     private string $residentId;
 
-    #[ORM\Column(name: 'committed_budget', options: ['default' => 0])]
-    private int $committedBudget = 0;
-
     public function __construct(
         UuidV7 $residentId,
-        #[ORM\Column]
-        private readonly int $budget,
+        #[ORM\Column(name: 'annual_budget')]
+        private readonly int $annualBudget,
         #[ORM\Column(name: 'created_at')]
         private readonly DateTimeImmutable $createdAt,
         #[ORM\Column(name: 'expires_at')]
@@ -36,7 +32,7 @@ final class Decision
         #[ORM\Column(name: 'stopped_at', nullable: true)]
         private readonly ?DateTimeImmutable $stoppedAt = null,
     ) {
-        if ($budget <= 0) {
+        if ($annualBudget <= 0) {
             throw new InvalidArgumentException('The budget must be positive.');
         }
 
@@ -54,22 +50,16 @@ final class Decision
         return UuidV7::fromString($this->residentId);
     }
 
-    public function budget(): int
+    public function annualBudget(): int
     {
-        return $this->budget;
+        return $this->annualBudget;
     }
 
-    public function reserveBudget(int $amount): void
+    public function isActiveAt(DateTimeImmutable $now): bool
     {
-        if ($amount <= 0) {
-            throw new InvalidArgumentException('The reservation must be positive.');
-        }
-
-        if ($amount > $this->availableBudget()) {
-            throw new InsufficientBudget();
-        }
-
-        $this->committedBudget += $amount;
+        return $this->createdAt <= $now
+            && $this->expiresAt > $now
+            && ($this->stoppedAt === null || $this->stoppedAt > $now);
     }
 
     public function createdAt(): DateTimeImmutable
@@ -85,10 +75,5 @@ final class Decision
     public function stoppedAt(): ?DateTimeImmutable
     {
         return $this->stoppedAt;
-    }
-
-    private function availableBudget(): int
-    {
-        return $this->budget - $this->committedBudget;
     }
 }

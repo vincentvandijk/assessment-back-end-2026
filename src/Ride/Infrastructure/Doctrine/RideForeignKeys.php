@@ -22,7 +22,7 @@ final class RideForeignKeys
 
         $editor = $schema->edit();
         $editor->modifyTableByUnquotedName('ride', static function (TableEditor $table) use ($schema): void {
-            foreach (['taxi_company', 'decision'] as $target) {
+            foreach (['taxi_company', 'decision_budget'] as $target) {
                 if (!$schema->hasTable($target)) {
                     continue;
                 }

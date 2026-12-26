@@ -11,7 +11,7 @@ use Symfony\Component\Uid\UuidV7;
 interface ReserveBudgetHandler
 {
     /**
-     * Reserve within the booking transaction and return the funding decision ID.
+     * Reserve within the booking transaction and return the annual decision budget ID.
      *
      * @throws NoActiveDecision
      * @throws InsufficientBudget
